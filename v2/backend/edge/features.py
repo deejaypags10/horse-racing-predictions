@@ -38,7 +38,15 @@ FEATURES: tuple[str, ...] = (
     "post_rel",
     "post_rel_sq",
     "recent_starts",
+    # CHV-style factors (edge/chv.py, docs/CHV.md)
+    "chv_pfig",
+    "chv_bfig",
+    "chv_fit",
+    "fc_layoff_2nd",
+    "fc_class_drop",
+    "fc_surface_rebound",
 )
+N_BASE_FEATURES = 18
 
 # Empirical-Bayes priors for the shrunk rates (≈ 1 / typical field size).
 WIN_PRIOR, TOP3_PRIOR, PRIOR_STRENGTH = 0.12, 0.36, 4.0
@@ -85,10 +93,11 @@ def runner_features(past: list[PastRun], ctx: RaceContext, post: int | None) -> 
         post_rel = (min(post, fs) - 1) / (fs - 1)
     else:
         post_rel = 0.5
+    chv = _chv_features(past, ctx)
     if n == 0:
         return np.array(
             [0.0, 0.0, WIN_PRIOR, TOP3_PRIOR, 0.5, 0.5, 0.0, 0.0, DEFAULT_LOG_DAYS, 0.0,
-             0.0, 0.0, WIN_PRIOR, 0.0, 0.0, post_rel, post_rel * post_rel, 0.0]
+             0.0, 0.0, WIN_PRIOR, 0.0, 0.0, post_rel, post_rel * post_rel, 0.0] + chv
         )
 
     wins = sum(1 for r in past if r.position == 1)
@@ -133,7 +142,24 @@ def runner_features(past: list[PastRun], ctx: RaceContext, post: int | None) -> 
             post_rel * post_rel,
             math.log1p(recent),
         ]
+        + chv
     )
+
+
+def _chv_features(past: list[PastRun], ctx: RaceContext) -> list[float]:
+    """CHV-style factors as model inputs, scaled to roughly unit range.
+    Figures are 0 for horses with no history (``has_history`` carries that)."""
+    from .chv import runner_factors
+
+    f = runner_factors(past, ctx)
+    return [
+        0.0 if f.pfig is None else (f.pfig - 80.0) / 20.0,
+        0.0 if f.bfig is None else (f.bfig - 80.0) / 20.0,
+        (f.fit - 50.0) / 50.0,
+        1.0 if "2" in f.fc else 0.0,
+        1.0 if "d" in f.fc else 0.0,
+        1.0 if "sr" in f.fc else 0.0,
+    ]
 
 
 # --------------------------------------------------------------------------

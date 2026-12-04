@@ -1,6 +1,6 @@
 # Progress
 
-_Last updated 2026-10-21 by the rebuild lead._
+_Last updated 2026-12-04 (CHV-style factors)._
 
 ## State
 
@@ -64,6 +64,18 @@ history (separate `hk:` namespace, D-017), so HK chances equal the
 de-vigged market unless `v2/hkjc/history.csv` has their form (D-018:
 HKJC form records for the 2026-10-28 Sha Tin runners are included; the
 US-fitted model is applied to them unvalidated). See `v2/hkjc/README.md`.
+
+## CHV-style factors, added 2026-12-04
+
+A free-data recreation of Charting Horse Value (docs/CHV.md, D-019, D-020).
+`edge chv --track <ID> [--race N]` prints CHV-style grades, W%, fair odds,
+AML, Value, PFIG/BFIG/FIT and form-cycle codes plus CONF/HxS/1xS per race
+(works with `EDGE_SOURCE=hkjc` too, untested on HK). The race API carries the
+same report under `chv`. `edge chv-backtest` runs the walk-forward angle
+table on the archive; `edge chv-validate-ml` scores Value vs the morning line
+on 84 recorded May 2026 cards with real results (`docs/chv/`). The form
+model was retrained with the CHV features (MODEL_CARD). Web UI does not show
+the `chv` block yet.
 
 ## Next steps (in priority order)
 

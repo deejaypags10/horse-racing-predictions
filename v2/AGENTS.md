@@ -23,6 +23,7 @@ v2/
     odds.py                odds parsing, de-vig, fair price, US tote rendering
     features.py            the ONE runner-feature function used by training and inference
     history.py             cutoff-queryable horse history (legacy parquet + v2 results)
+    chv.py                 CHV-style factors + race report (docs/CHV.md); chv_backtest.py tests them
     model/logit.py         conditional logit per breed, JSON params (no pickle)
     model/train.py         walk-forward training + evaluation → artifacts/form_model.json
     model/predict.py       race predictor: form + market blend → coherent distribution
@@ -51,6 +52,7 @@ EDGE_SOURCE=twinspires edge serve          # live TwinSpires mode
 edge ts-probe                              # check TwinSpires endpoints from this network, save captures
 EDGE_SOURCE=hkjc edge serve                # Hong Kong meetings from v2/hkjc/ (see v2/hkjc/README.md)
 edge hk-fetch --venue ST --odds-only       # refresh HKJC win odds (unverified endpoint); edge hk-show prints chances
+edge chv --track CD-20260606 --race 3      # CHV-style report; edge chv-backtest / chv-validate-ml test it
 edge calibrate --dry-run                   # refit blend weights once ≥500 live races are recorded
 cd v2/web && npm ci && npm run dev         # Vite dev server, proxies /api → :8765
 npm test && npx tsc --noEmit && npm run build

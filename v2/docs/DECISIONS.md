@@ -112,3 +112,24 @@ function and US weights are used; field size, favourite and purse are proxies
 (see `v2/hkjc/README.md`). This is unvalidated: an HK backtest needs full HKJC
 results (every runner per race), which is the next step before trusting HK
 value flags.
+
+**D-019 · CHV-style factors: four become model features, the rest a report layer.**
+Charting Horse Value's public pages name its factors but not its formulas
+(docs/CHV.md). From free data we can build a class-adjusted performance
+figure (PFIG), best figure at today's surface/trip (BFIG), a distance/surface
+fit (FIT) and the form-cycle codes 1/2/3, 1L/2L/3L, d and sr. PFIG, BFIG, FIT
+and the 2nd-off-layoff, class-drop and surface-rebound flags are features in
+`features.runner_features` (one feature path, trained, not hand-weighted);
+they cut held-out log loss from 1.8955 to 1.8820 and lifted the top pick from
+28.0% to 28.6%. Grades, AML, VAL, CONF, HxS and 1xS are a read-only report
+(`edge/chv.py`, `edge chv`, `chv` block in the race API) that never changes a
+probability. Speed/pace (ES, LS, ENY, PACE), workouts (FWR), trainer/jockey
+(TJR, tj) and claim codes are left blank rather than faked.
+
+**D-020 · CHV Value uses the form-only line, not the blend.** CHV's W% is a
+market-independent "value odds line" compared with the adjusted morning line.
+Our blend already contains the morning line, so blend-minus-AML barely moves
+and lost money on the May 2026 sample (VAL ≥ +5: −41.5% ROI), while
+form-line-minus-AML returned +23.5% on 109 bets. One 27-1 winner carries most
+of that, so the "v" suffix and value plays are research flags, not bet
+signals, and app value flags (D-015) are unchanged.
