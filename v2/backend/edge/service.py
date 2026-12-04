@@ -17,6 +17,7 @@ from pathlib import Path
 from .config import Settings
 from .domain import Race, RaceStatus, Track, parse_race_id, parse_track_id
 from .features import breed_group, horse_key, normalise_surface
+from .chv import race_report as chv_race_report, report_dict as chv_report_dict
 from .history import History, RunRow
 from .model.logit import FormModel
 from .model.predict import RacePrediction, predict_race, to_us
@@ -287,6 +288,7 @@ class Service:
                 "sum_p": round(sum(i.p_model for i in pred.interests), 6),
             },
             "runners": runners, "exotics": exotics, "result": result, "status": self.status(),
+            "chv": chv_report_dict(chv_race_report(pred, self.history)),
         }
 
     def _track_dto(self, t: Track) -> dict:
