@@ -50,3 +50,8 @@ place tickets settle on the first 2, so use win and exotics for HK tests.
 
 The 2026-10-28 Sha Tin card was transcribed from the HKJC racecard pages on
 2026-10-27. Check scratchings and standby changes before racing.
+
+## Backtest
+
+`backtest/` holds results and our projections for every HK race we have
+projected; see `docs/HK_BACKTEST.md`. Race-day blend: `python -m edge.hk_blend card.json`.

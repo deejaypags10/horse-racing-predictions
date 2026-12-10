@@ -133,3 +133,11 @@ and lost money on the May 2026 sample (VAL ≥ +5: −41.5% ROI), while
 form-line-minus-AML returned +23.5% on 109 bets. One 27-1 winner carries most
 of that, so the "v" suffix and value plays are research flags, not bet
 signals, and app value flags (D-015) are unchanged.
+
+**D-021 · HK race-day blend uses discounted Harville (0.75 / 0.60) and lives in `edge/hk_blend.py`.**
+The per-meeting HV `blend.py` scripts had drifted to plain Harville, which
+overrated favourites for 2nd/3rd and steered tickets into 4-5 horse boxes.
+On the 48-race HK backtest (docs/HK_BACKTEST.md) the 3rd-place horse was
+ranked 7th+ in 17 races; a discount fitted 0.70 / 0.50, the US default is
+0.81 / 0.65, we use 0.75 / 0.60. Capper weight stays 50% on the forecast
+(25-50% tie) and drops to 25% when live tote odds are supplied.
