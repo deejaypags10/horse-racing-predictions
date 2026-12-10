@@ -77,6 +77,13 @@ on 84 recorded May 2026 cards with real results (`docs/chv/`). The form
 model was retrained with the CHV features (MODEL_CARD). Web UI does not show
 the `chv` block yet.
 
+## HK backtest and race-day blend, added 2026-12-10
+
+48 projected HK races scored against results (docs/HK_BACKTEST.md, D-021):
+`python -m edge.hk_backtest`. `edge/hk_blend.py` is the race-day blend
+(forecast or live tote + capper points, discounted Harville, nested tickets
+under $5/$12/$20). Data in `v2/hkjc/backtest/`; append each meeting.
+
 ## Next steps (in priority order)
 
 1. **Verify TwinSpires from an open network.** Run `edge ts-probe`, or the
