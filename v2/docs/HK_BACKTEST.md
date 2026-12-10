@@ -39,8 +39,10 @@ a lot with one or two races. Treat hit counts as the stronger signal.
    `model/orders.py` already discounted the lower legs (0.81 / 0.65). Fitting
    on these races gives 0.70 / 0.50; we use 0.75 / 0.60 in between.
 6. **Tickets we recommended (19 races, 11-25 to 12-09):** $200 staked,
-   $298 returned (+49%), 5 hits, all from 2 meetings. 9 of the 14 misses
-   were missing exactly one horse, usually a mid-price runner in 3rd.
+   $298 returned (+49%), 5 hits; 3 of the 5 hits were 4- and 5-horse boxes
+   at 11-25 and 12-02. 7 of the 14 misses were missing exactly one horse,
+   most often the 3rd-place runner (and 12-09 R4 had all three, with the
+   2nd-place horse only in leg 3).
 
 ## Changes
 
